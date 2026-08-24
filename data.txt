@@ -1,0 +1,10 @@
+1,kecil
+2,kecil
+3,kecil
+4,kecil
+5,kecil
+6,besar
+7,besar
+8,besar
+9,besar
+10,besar

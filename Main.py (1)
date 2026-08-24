@@ -1,0 +1,208 @@
+import os
+import time
+
+def bersih():
+    os.system("clear")
+    
+def bantuan():
+    
+    print(" DALAM PENGEMBANGAN AI INI ")
+    print("Masih menyediakan Nyapa dan keluar. Karena developer malas membuat if elif else yang banyakkk")
+    print("jadi jangan komplain, lagipula lu siape")    
+    
+def about():
+    
+    print("--- ABOUT ---")
+    
+    print()
+    print("Developer = KyeKoo")
+    print("Version = 1.0")
+    print("Language = Python")
+    
+    print()
+    input("Enter To out")
+    
+    bersih()
+    return
+
+
+def pola_angka():
+    
+    angka_kecil = []
+    angka_besar = []
+    
+    with open("data.txt", "r") as File:
+        try:
+            for data in File:
+                #Membedakan Angka dan kategori 
+                angka, kategori = data.strip().split(",")
+            
+                angka = int(angka)
+            
+                if kategori == "kecil":
+                    #Memasukan Angka ke list
+                    angka_kecil.append(angka)
+            
+                elif kategori == "besar":
+                    #Memasukan angka ke list
+                    angka_besar.append(angka)
+        
+               #untuk menghindari terjadinya crash zero division
+            if len(angka_kecil) == 0 or len(angka_besar) == 0:
+                print("Maaf tapi tidak bisa membagi dengan nol")
+                return
+               #Menghitung rata rata
+            hasil_kecil = sum(angka_kecil)/len(angka_kecil)
+            hasil_besar = sum(angka_besar)/len(angka_besar)
+        
+        #Sama untuk mengindari zero division
+        #Kenapa memakai keduanya? sebenernya bisa satu, tapi di pakai dua agar tau antara validasi dan penanganan eror
+        except ZeroDivisionError:
+            print("Maaf tapi tidak bisa membagi dengan nol")
+            return
+            
+            
+        
+        while True:
+            try:
+                angka_user = int(input("Angka > "))
+                
+                #Angka Sebenarnya 
+                if angka_user <= 5:
+                    sebenarnya = "kecil"
+                
+                else:
+                    sebenarnya = "besar"    
+                
+                #Angka Prediksi AI
+                hasil_akhir_kecil = abs(angka_user - hasil_kecil)
+                hasil_akhir_besar = abs(angka_user - hasil_besar)
+                
+                if hasil_akhir_kecil < hasil_akhir_besar:
+                    prediksi = "Kecil"
+                    break
+                
+                else:
+                    prediksi = "besar"
+                    break    
+                    
+            except ValueError:
+                print("Terjadi kesalahan,n harap masukan yang benar")
+                print()
+                continue
+        
+        print(f">> Hasil prediksi AI adalah {{{prediksi}}}")
+        print(f">> Yang sebenarnya adalah {{{sebenarnya}}}")        
+        
+    print()
+        
+    mau = input(">> Wanna Try again? (Y/N) : ").lower()
+        
+    if mau == "y" or mau == "ya":
+         time.sleep(1)
+         bersih()
+         pola_angka()
+    
+    else:
+        time.sleep(1)
+        bersih()
+        return
+        
+def obrolan():
+    
+    print("[INGAT] Ketik 'help' untuk membantu dalam berbicara")
+    print(" dan ketik 'keluar' jika mau keluar dari obrolan")
+    print()
+    nama = input(">>>>> Nama anda = ")
+    
+    time.sleep(1)
+    bersih()
+    
+    print("="*40)
+    print("        /// AI FORCE ///")
+    print("="*40)
+    print()
+    
+    
+    
+    while True:
+        print()
+        ask = input(">= ").lower()
+        
+        #Pertanyaan kemungkinan yang akan di tanyakan
+        if ask in ["halo", "hallo", "helo", "hai"]:
+            print("  [Force] = halo juga,", nama)
+            print("  Ada yang bisa di bantu? ")
+            continue
+        
+        elif ask in ["gak ada","tidak ada","gada"]:
+            print("   [Force] = Okee. Gapapa, kalo ada yang mau di bilang bilang aja")
+            continue
+        
+        elif ask in ["kapan indonesia merdeka", "kapan indo merdeka"]:
+            print("    [Force] indonesia merdeka pada tahun 1945 tanggal 17 bulan agusTus")
+            continue
+        
+        elif ask in ["oke", "ok" , "okay", "oh"]:
+            print("Iya, itu adalah jawaban nya")
+            continue
+        
+        elif ask == ["terimakasih", "makasih", "thanks", "thank you"]:
+            print("sama sama, silahkan bertanya lagi jika butuh")
+            continue    
+        
+        elif ask == "help":
+            bantuan()
+            print()
+            continue
+             
+        elif ask in ["keluar","udalah"]:
+            yakin = input("  [Force] Apakah anda yakin? (y/N): ").lower()
+            
+            if yakin in ["y", "ya"]:
+                time.sleep(1)
+                bersih()
+                return
+            
+            else:
+                bersih()
+                continue 
+        
+        else:
+            print("  [Force] maaf, saya belum mengerTI")
+            continue        
+                   
+
+def menu_utama():
+    #Menu Utama dari Program
+    while True:
+        print("==== √ FORCE AI MENU ∆ =====")
+        print()
+        print("--- OBROLAN ---")
+        print("--- POLA ---")
+        print("--- ABOUT ---")
+    
+        print()
+    
+        pilihan = input(">$ " ).lower()
+    
+        if pilihan in ["ngobrol","obrolan", "obrol"]:
+            bersih()
+            obrolan()
+    
+        elif pilihan == "pola":
+            bersih()
+            pola_angka()
+    
+        elif pilihan == "about":
+            bersih()
+            about()
+        
+        else:
+            print("pilihan belum ada, silahkan yang lain")
+            print()
+            continue   
+                   
+
+menu_utama() 
+        
